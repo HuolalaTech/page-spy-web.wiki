@@ -2,5 +2,5 @@
   - [常见问题解答](https://github.com/HuolalaTech/page-spy-web/wiki/%F0%9F%90%9E-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
   - [如何贡献代码](https://github.com/HuolalaTech/page-spy-web/blob/main/CONTRIBUTING.md)
 - English
-  - [FAQ](https://github.com/HuolalaTech/page-spy-web/wiki/faq)
+  - [FAQ](https://github.com/HuolalaTech/page-spy-web/wiki/FAQ)
   - [Contributing](https://github.com/HuolalaTech/page-spy-web/blob/main/CONTRIBUTING_EN.md)
