@@ -1,0 +1,216 @@
+## 1. How can I quickly understand what PageSpy is and how to use it?
+
+PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/dfe8ed46-59a8-4111-ae7d-fa55193153ee" width="32" /> Bilibili](https://space.bilibili.com/3493272492181886) to watch and learn.
+
+## 2. What parameters can be passed during the instantiation of PageSpy, and what are their respective purposes?
+
+```ts
+// PageSpy instantiation can include the following optional parameters, each serving a specific purpose with its default values explained:
+window.$pageSpy = new PageSpy({
+    // The SDK automatically analyzes the path from which it is imported
+    // to determine the server address (api) and client's origin (clientOrigin).
+    // If you import from https://example.com/page-spy/index.min.js, the SDK will internally set:
+    //   - api: "example.com"
+    //   - clientOrigin: "https://example.com"
+    // Manually specify if your service is deployed elsewhere.
+    api: "",
+    clientOrigin: "",
+    
+    // Project serves as an aggregation of information and can be searched in the debug client's room list.
+    project: "default",
+    
+    // Title allows users to provide custom parameters, useful for distinguishing the current debugging client.
+    // The corresponding information is displayed below the "Device ID" on each debug connection panel.
+    title: "--",
+    
+    // Indicates whether the SDK, upon initialization, automatically renders the "circular white logo on a white background" control
+    // in the bottom left corner of the client. If set to false, you can manually render it using window.$pageSpy.render().
+    autoRender: true,
+    
+    // Manually specify the scheme of the PageSpy service.
+    // Useful when the SDK cannot correctly analyze the scheme; for example, when using PageSpy's browser extension,
+    // it may be imported as chrome-extension://xxx/sdk/index.min.js, which the SDK might interpret as invalid "chrome-extension://"
+    // and fallback to ["http://", "ws://"].
+    //   - (Default) Pass undefined or null: SDK will automatically analyze;
+    //   - Pass a boolean value:
+    //     - true: SDK will access PageSpy service through ["https://", "wss://"]
+    //     - false: SDK will access PageSpy service through ["http://", "ws://"]
+    enableSSL: null
+})
+
+```
+
+## 3. How to integrate PageSpy into frameworks?
+
+PageSpy has published integration guides for all popular frameworks on the CodeSandbox platform. You can experience it online by visiting:
+
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/be53c21a-2e10-4c86-8867-9a419017be31) React：https://codesandbox.io/p/sandbox/page-spy-with-react-k3pzzt
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/5fa17830-19f4-4114-9316-f08b87538c00) Vue：https://codesandbox.io/p/sandbox/page-spy-with-vue-ft35qs
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/f10d603c-7f26-47c4-a31d-60b2738ccc81) Svelte：https://codesandbox.io/p/sandbox/page-spy-with-svelte-p6mxd6
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/04c73b62-400a-4515-b60a-aca26677d4bb) Angular：https://codesandbox.io/p/sandbox/page-spy-with-angular-6wg3ps
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/d18e922b-7106-4a16-87df-69cf00496b87) Nextjs：https://codesandbox.io/p/sandbox/page-spy-with-nextjs-5htxv5
+- ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/0cb95100-601b-41e7-991f-d12a4046b09e) Nuxtjs：https://codesandbox.io/p/sandbox/page-spy-with-nuxtjs-8znq22
+
+## 4. Is test.jikejishu.com an officially provided domain? Can it be used continuously?
+
+https://test.jikejishu.com/ is a temporary service we set up to allow users to experience and learn PageSpy online. We do not guarantee 24-hour availability, data security, and any losses incurred are at your own risk. We strongly recommend deploying PageSpy in private servers or intranets after the initial experience.
+
+## 5. Why can I access port 6752 locally, but not after deploying it to the server?
+
+Check if the firewall on the server or the security group rules have opened port 6752.
+
+## 6. How should I configure Nginx to directly access through a domain?
+
+Here is the Nginx configuration for https://test.jikejishu.com/ as a reference:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name test.jikejishu.com;
+
+    if ($scheme != https) {
+        rewrite ^(.*)$  https://$host$1 permanent;
+    }
+    
+    ssl_certificate /etc/letsencrypt/live/test.jikejishu.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/test.jikejishu.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:6752;
+        proxy_http_version    1.1;
+        proxy_set_header      Upgrade $http_upgrade;
+        proxy_set_header      Connection "upgrade";
+    }
+}
+
+server {
+    if ($host = test.jikejishu.com) {
+        return 301 https://$host$request_uri;
+    }
+
+    listen 80;
+    listen [::]:80;
+    server_name test.jikejishu.com;
+    return 404;
+}
+```
+
+## 7. I don't want to manually integrate into my project. Is there a way to avoid modifying the business project code?
+
+PageSpy has prepared a browser extension for you. The extension offers the following features:
+
+- Automatically injects the latest version of the SDK.
+- Automatically completes the instantiation process.
+- Provides configuration rules for injected domains.
+
+Click here to use: [HuolalaTech/page-spy-extension](https://github.com/HuolalaTech/page-spy-extension)
+
+## 8. Can I use a Tampermonkey script?
+
+You can use the following script as a reference:
+
+```js
+// ==UserScript==
+// @name         Inject PageSpy Script
+// @namespace    http://tampermonkey.net/
+// @version      0.1
+// @description  Inject script on xxx.yyy
+// @author       You
+// @match        <matching rules, e.g., example.com>
+// @grant        none
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    var script1 = document.createElement('script');
+    script1.setAttribute('crossorigin', 'anonymous');
+    // Replace the actual SDK URL in a real project
+    script1.src = 'https://test.jikejishu.com/page-spy/index.min.js';
+
+    var script2 = document.createElement('script');
+    script2.textContent = 'window.$pageSpy = new PageSpy();';
+
+    document.head.prepend(script1);
+    script1.onload = () => {
+        document.head.appendChild(script2);
+    }
+})();
+```
+
+## 9. The business project is deployed on HTTPS, and PageSpy is deployed on HTTP. What should I do if there are console errors?
+
+Browsers prevent loading HTTP resources from an HTTPS site because HTTPS provides encryption and security during data transmission, while HTTP is plaintext and poses a security risk.
+
+It is recommended to upgrade PageSpy to use HTTPS directly to resolve this issue effectively.
+
+## 10. How to debug a specific user individually?
+
+The simplest solution is to have the user use the PageSpy browser extension, which is suitable for highly cooperative users and PC projects. However, this premise is quite demanding.
+
+For an H5 project in production that needs to use PageSpy, what should be done? Enabling it for all users is obviously not practical.
+
+Consider the two-step process of PageSpy's effectiveness:
+
+- Introducing the SDK through the `<script>` tag in the `head`;
+- Instantiation;
+
+Before the second step of instantiation, the introduced `<script>` does not have any effect on the project. To debug a specific user, the key lies in the second step: where to instantiate PageSpy on the user's terminal. There are two possible solutions:
+
+- Dynamically respond to HTML: If user identification can be obtained when requesting HTML and HTML can be dynamically injected, it's possible to decide whether to inject the <script> and instantiation logic before returning HTML to the user;
+- Let users enable it with a gesture (in planning): By default, inject the SDK but don't instantiate it. Allow users to trigger special gestures to enable debugging;
+
+Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
+
+## 11. The style of the Page panel is not correct?
+
+The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe`. Due to the differences in rendering environments between the client and the debugging side (e.g., the client's browser version being Chrome 75 and the debugging side's browser version being Chrome 120), the styles are provided for reference only.
+
+## 12. Can't the Page panel fully restore the content of the client?
+
+The SDK can capture a "screenshot" of the page and send it to the debugging side. However, this approach has its limitations:
+
+- Images have a larger data volume compared to text, leading to increased network transmission overhead;
+- It adds to the size and complexity of the SDK;
+- If there is a "style error", QA can provide precise feedback to developers on remote collaboration;
+
+For these reasons, the styles in the Page panel are provided for reference only.
+
+## 13. How can the debugging side add some security authentication protection, allowing access only for authenticated developers?
+
+You can implement security protection on the server by setting up an IP whitelist or using HTTP Authorization.
+
+- Example Nginx configuration for IP whitelist:
+
+  ```nginx
+  server {
+      location / {
+          # Allow only specified IP addresses to access
+          allow <ip>;
+
+          # Deny all other clients except those in the allow list
+          deny all;
+      }
+  }
+  ```
+
+- Nginx configuration for HTTP Authorization, requiring a username and password for access:
+
+  1. Generate a username and password file using htpasswd:
+
+  ```bash
+  # Enter the password when prompted and confirm it
+  htpasswd -c /etc/nginx/.htpasswd <username>
+  ```
+
+  2. Configure the `auth_basic` module in the Nginx file:
+
+  ```nginx
+  server {
+      location / {
+          auth_basic "Please enter your username and password to access the PageSpy service";
+          auth_basic_user_file /etc/nginx/.htpasswd;
+      }
+  }
+
+  ```
