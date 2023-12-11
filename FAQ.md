@@ -1,8 +1,8 @@
-## 1. How can I quickly understand what PageSpy is and how to use it?
+## How can I quickly understand what PageSpy is and how to use it?
 
 PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/dfe8ed46-59a8-4111-ae7d-fa55193153ee" width="32" /> Bilibili](https://space.bilibili.com/3493272492181886) to watch and learn.
 
-## 2. What parameters can be passed during the instantiation of PageSpy, and what are their respective purposes?
+## What parameters can be passed during the instantiation of PageSpy, and what are their respective purposes?
 
 ```ts
 // PageSpy instantiation can include the following optional parameters, each serving a specific purpose with its default values explained:
@@ -40,7 +40,7 @@ window.$pageSpy = new PageSpy({
 
 ```
 
-## 3. How to integrate PageSpy into frameworks?
+## How to integrate PageSpy into frameworks?
 
 PageSpy has published integration guides for all popular frameworks on the CodeSandbox platform. You can experience it online by visiting:
 
@@ -51,15 +51,15 @@ PageSpy has published integration guides for all popular frameworks on the CodeS
 - ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/d18e922b-7106-4a16-87df-69cf00496b87) Nextjs：https://codesandbox.io/p/sandbox/page-spy-with-nextjs-5htxv5
 - ![image](https://github.com/HuolalaTech/page-spy-web/assets/23474513/0cb95100-601b-41e7-991f-d12a4046b09e) Nuxtjs：https://codesandbox.io/p/sandbox/page-spy-with-nuxtjs-8znq22
 
-## 4. Is test.jikejishu.com an officially provided domain? Can it be used continuously?
+## Is test.jikejishu.com an officially provided domain? Can it be used continuously?
 
 https://test.jikejishu.com/ is a temporary service we set up to allow users to experience and learn PageSpy online. We do not guarantee 24-hour availability, data security, and any losses incurred are at your own risk. We strongly recommend deploying PageSpy in private servers or intranets after the initial experience.
 
-## 5. Why can I access port 6752 locally, but not after deploying it to the server?
+## Why can I access port 6752 locally, but not after deploying it to the server?
 
 Check if the firewall on the server or the security group rules have opened port 6752.
 
-## 6. How should I configure Nginx to directly access through a domain?
+## How should I configure Nginx to directly access through a domain?
 
 Here is the Nginx configuration for https://test.jikejishu.com/ as a reference:
 
@@ -95,88 +95,7 @@ server {
 }
 ```
 
-## 7. I don't want to manually integrate into my project. Is there a way to avoid modifying the business project code?
-
-PageSpy has prepared a browser extension for you. The extension offers the following features:
-
-- Automatically injects the latest version of the SDK.
-- Automatically completes the instantiation process.
-- Provides configuration rules for injected domains.
-
-Click here to use: [HuolalaTech/page-spy-extension](https://github.com/HuolalaTech/page-spy-extension)
-
-## 8. Can I use a Tampermonkey script?
-
-You can use the following script as a reference:
-
-```js
-// ==UserScript==
-// @name         Inject PageSpy Script
-// @namespace    http://tampermonkey.net/
-// @version      0.1
-// @description  Inject script on xxx.yyy
-// @author       You
-// @match        <matching rules, e.g., example.com>
-// @grant        none
-// ==/UserScript==
-
-(function() {
-    'use strict';
-
-    var script1 = document.createElement('script');
-    script1.setAttribute('crossorigin', 'anonymous');
-    // Replace the actual SDK URL in a real project
-    script1.src = 'https://test.jikejishu.com/page-spy/index.min.js';
-
-    var script2 = document.createElement('script');
-    script2.textContent = 'window.$pageSpy = new PageSpy();';
-
-    document.head.prepend(script1);
-    script1.onload = () => {
-        document.head.appendChild(script2);
-    }
-})();
-```
-
-## 9. The business project is deployed on HTTPS, and PageSpy is deployed on HTTP. What should I do if there are console errors?
-
-Browsers prevent loading HTTP resources from an HTTPS site because HTTPS provides encryption and security during data transmission, while HTTP is plaintext and poses a security risk.
-
-It is recommended to upgrade PageSpy to use HTTPS directly to resolve this issue effectively.
-
-## 10. How to debug a specific user individually?
-
-The simplest solution is to have the user use the PageSpy browser extension, which is suitable for highly cooperative users and PC projects. However, this premise is quite demanding.
-
-For an H5 project in production that needs to use PageSpy, what should be done? Enabling it for all users is obviously not practical.
-
-Consider the two-step process of PageSpy's effectiveness:
-
-- Introducing the SDK through the `<script>` tag in the `head`;
-- Instantiation;
-
-Before the second step of instantiation, the introduced `<script>` does not have any effect on the project. To debug a specific user, the key lies in the second step: where to instantiate PageSpy on the user's terminal. There are two possible solutions:
-
-- Dynamically respond to HTML: If user identification can be obtained when requesting HTML and HTML can be dynamically injected, it's possible to decide whether to inject the <script> and instantiation logic before returning HTML to the user;
-- Let users enable it with a gesture (in planning): By default, inject the SDK but don't instantiate it. Allow users to trigger special gestures to enable debugging;
-
-Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
-
-## 11. The style of the Page panel is not correct?
-
-The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe`. Due to the differences in rendering environments between the client and the debugging side (e.g., the client's browser version being Chrome 75 and the debugging side's browser version being Chrome 120), the styles are provided for reference only.
-
-## 12. Can't the Page panel fully restore the content of the client?
-
-The SDK can capture a "screenshot" of the page and send it to the debugging side. However, this approach has its limitations:
-
-- Images have a larger data volume compared to text, leading to increased network transmission overhead;
-- It adds to the size and complexity of the SDK;
-- If there is a "style error", QA can provide precise feedback to developers on remote collaboration;
-
-For these reasons, the styles in the Page panel are provided for reference only.
-
-## 13. How can the debugging side add some security authentication protection, allowing access only for authenticated developers?
+## How can the debugging side add some security authentication protection, allowing access only for authenticated developers?
 
 You can implement security protection on the server by setting up an IP whitelist or using HTTP Authorization.
 
@@ -214,3 +133,84 @@ You can implement security protection on the server by setting up an IP whitelis
   }
 
   ```
+
+## I don't want to manually integrate into my project. Is there a way to avoid modifying the business project code?
+
+PageSpy has prepared a browser extension for you. The extension offers the following features:
+
+- Automatically injects the latest version of the SDK.
+- Automatically completes the instantiation process.
+- Provides configuration rules for injected domains.
+
+Click here to use: [HuolalaTech/page-spy-extension](https://github.com/HuolalaTech/page-spy-extension)
+
+## Can I use a Tampermonkey script?
+
+You can use the following script as a reference:
+
+```js
+// ==UserScript==
+// @name         Inject PageSpy Script
+// @namespace    http://tampermonkey.net/
+// @version      0.1
+// @description  Inject script on xxx.yyy
+// @author       You
+// @match        <matching rules, e.g., example.com>
+// @grant        none
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    var script1 = document.createElement('script');
+    script1.setAttribute('crossorigin', 'anonymous');
+    // Replace the actual SDK URL in a real project
+    script1.src = 'https://test.jikejishu.com/page-spy/index.min.js';
+
+    var script2 = document.createElement('script');
+    script2.textContent = 'window.$pageSpy = new PageSpy();';
+
+    document.head.prepend(script1);
+    script1.onload = () => {
+        document.head.appendChild(script2);
+    }
+})();
+```
+
+## The business project is deployed on HTTPS, and PageSpy is deployed on HTTP. What should I do if there are console errors?
+
+Browsers prevent loading HTTP resources from an HTTPS site because HTTPS provides encryption and security during data transmission, while HTTP is plaintext and poses a security risk.
+
+It is recommended to upgrade PageSpy to use HTTPS directly to resolve this issue effectively.
+
+## How to debug a specific user individually?
+
+The simplest solution is to have the user use the PageSpy browser extension, which is suitable for highly cooperative users and PC projects. However, this premise is quite demanding.
+
+For an H5 project in production that needs to use PageSpy, what should be done? Enabling it for all users is obviously not practical.
+
+Consider the two-step process of PageSpy's effectiveness:
+
+- Introducing the SDK through the `<script>` tag in the `head`;
+- Instantiation;
+
+Before the second step of instantiation, the introduced `<script>` does not have any effect on the project. To debug a specific user, the key lies in the second step: where to instantiate PageSpy on the user's terminal. There are two possible solutions:
+
+- Dynamically respond to HTML: If user identification can be obtained when requesting HTML and HTML can be dynamically injected, it's possible to decide whether to inject the <script> and instantiation logic before returning HTML to the user;
+- Let users enable it with a gesture (in planning): By default, inject the SDK but don't instantiate it. Allow users to trigger special gestures to enable debugging;
+
+Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
+
+## The style of the Page panel is not correct?
+
+The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe`. Due to the differences in rendering environments between the client and the debugging side (e.g., the client's browser version being Chrome 75 and the debugging side's browser version being Chrome 120), the styles are provided for reference only.
+
+## Can't the Page panel fully restore the content of the client?
+
+The SDK can capture a "screenshot" of the page and send it to the debugging side. However, this approach has its limitations:
+
+- Images have a larger data volume compared to text, leading to increased network transmission overhead;
+- It adds to the size and complexity of the SDK;
+- If there is a "style error", QA can provide precise feedback to developers on remote collaboration;
+
+For these reasons, the styles in the Page panel are provided for reference only.
