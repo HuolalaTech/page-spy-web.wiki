@@ -214,3 +214,20 @@ The SDK can capture a "screenshot" of the page and send it to the debugging side
 - If there is a "style error", QA can provide precise feedback to developers on remote collaboration;
 
 For these reasons, the styles in the Page panel are provided for reference only.
+
+## Can the debugging side dynamically set a sub-path? 
+
+You can achieve this by independently deploying the debugging side. Follow these steps for reference:
+
+- Clone the [HuolalaTech/page-spy-web](https://github.com/HuolalaTech/page-spy-web) project.
+- Define the variable `VITE_API_BASE=<api_hostname>` in the `.env` file in the root directory.
+- Modify the `base` field in `/vite.config.mjs`.
+- Locally, you can verify it using `yarn start:client`. After successful verification, build and deploy the `dist` artifacts using `yarn build:client`.
+
+Finally, when instantiating the SDK on the client side, specify the debugging side's address by passing the clientOrigin parameter, for example:
+
+```ts
+window.$pageSpy = new PageSpy({
+  clientOrigin: 'https://example.com/xxx'
+})
+```
