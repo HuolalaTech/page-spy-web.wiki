@@ -231,3 +231,36 @@ window.$pageSpy = new PageSpy({
   clientOrigin: 'https://example.com/xxx'
 })
 ```
+
+
+## How to modify API service configuration?
+
+When you deploy the service through the [NPM package](https://github.com/HuolalaTech/page-spy-web/blob/main/README_EN.md#option-2-deploy-by-node) deployment method and execute `page-spy-api` in the terminal, a configuration file named `config.json` will be generated in the runtime directory. This file allows you to configure the service port and support multiple-instance deployment.
+
+- Modify the port:
+
+  ```json
+  {
+    "port": "6752"
+  }
+  ```
+
+- Multi-instance deployment (Requires upgrading to version 1.5.0 or above)
+
+  The `rpcAddress` configuration is used for multi-instance deployment, where `ip` and `port` represent the IP addresses and RPC ports of multiple machines. Multiple instances communicate with each other through RPC, and the program starts the RPC service based on the machine's IP. Therefore, it is important to ensure that IP addresses are unique to avoid potential issues of message confusion or loss.
+
+  ```json
+  {
+    "port": "6752",
+    "rpcAddress": [
+      {
+        "ip": "192.168.123.1",
+        "port": "20008"
+      },
+      {
+        "ip": "192.168.123.2",
+        "port": "20008"
+      }
+    ]
+  }
+  ```
