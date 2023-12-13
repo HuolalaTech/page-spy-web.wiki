@@ -210,15 +210,19 @@ Before the second step of instantiation, the introduced `<script>` does not have
 
 Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
 
+## How can I inspect CSS styles in the Page panel?
+
+The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe` element. You can inspect elements directly through the local Devtool.
+
 ## The style of the Page panel is not correct?
 
-The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe`. Due to the differences in rendering environments between the client and the debugging side (e.g., the client's browser version being Chrome 75 and the debugging side's browser version being Chrome 120), the styles are provided for reference only.
+Due to the differences in rendering environments between the client and the debugging side (e.g., the client's browser version being Chrome 75 and the debugging side's browser version being Chrome 120), the styles are provided for reference only.
 
 ## Can't the Page panel fully restore the content of the client?
 
 The SDK can capture a "screenshot" of the page and send it to the debugging side. However, this approach has its limitations:
 
-- Images have a larger data volume compared to text, leading to increased network transmission overhead;
+- "Images" have a larger data volume compared to text, leading to increased network transmission overhead;
 - It adds to the size and complexity of the SDK;
 - If there is a "style error", QA can provide precise feedback to developers on remote collaboration;
 
