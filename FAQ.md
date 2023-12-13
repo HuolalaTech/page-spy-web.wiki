@@ -2,7 +2,7 @@
 
 PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img width="32" alt="Youtube" src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/3837486b-7441-4b87-8346-d6efddde167c" /> Youtube](https://www.youtube.com/channel/UCL5lN_R3iDy-JD-DKiLz6tw) to watch and learn.
 
-## How to hide the logo rendered by SDK in client? <a name="xxx"></a>
+## How to hide the logo rendered by SDK in client?
 
 ```js
 window $pageSpy = new PageSpy({
