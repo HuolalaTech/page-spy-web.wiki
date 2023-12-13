@@ -1,6 +1,6 @@
 ## How can I quickly understand what PageSpy is and how to use it?
 
-PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/dfe8ed46-59a8-4111-ae7d-fa55193153ee" width="32" /> Bilibili](https://space.bilibili.com/3493272492181886) to watch and learn.
+PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img width="32" alt="Youtube" src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/3837486b-7441-4b87-8346-d6efddde167c" /> Youtube](https://www.youtube.com/channel/UCL5lN_R3iDy-JD-DKiLz6tw) to watch and learn.
 
 ## What parameters can be passed during the instantiation of PageSpy, and what are their respective purposes?
 
