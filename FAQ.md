@@ -210,6 +210,10 @@ Before the second step of instantiation, the introduced `<script>` does not have
 
 Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
 
+## Can I interact directly with the client of the Page panel?
+
+No, direct interaction is not allowed. If you need to perform certain interactions, you can try entering code at the bottom of the Console panel for execution, and then back to the Page panel to see the interface feedback.
+
 ## How can I inspect CSS styles in the Page panel?
 
 The Page panel renders `document.documentElement.outerHTML` from the client into an `iframe` element. You can inspect elements directly through the local Devtool.
