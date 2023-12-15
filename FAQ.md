@@ -252,7 +252,7 @@ window.$pageSpy = new PageSpy({
 
 ## How to modify API service configuration?
 
-When you deploy the service through the [NPM package](https://github.com/HuolalaTech/page-spy-web/blob/main/README_EN.md#option-2-deploy-by-node) deployment method and execute `page-spy-api` in the terminal, a configuration file named `config.json` will be generated in the runtime directory. This file allows you to configure the service port and support multiple-instance deployment.
+When you deploy the service through the NPM package deployment method and execute `page-spy-api` in the terminal, a configuration file named `config.json` will be generated in the runtime directory. This file allows you to configure the service port and support multiple-instance deployment.
 
 - Modify the port:
 
