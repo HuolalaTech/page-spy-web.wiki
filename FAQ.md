@@ -237,23 +237,40 @@ The SDK can capture a "screenshot" of the page and send it to the debugging side
 
 For these reasons, the styles in the Page panel are provided for reference only.
 
-## Can the debugging side dynamically set a sub-path? 
+## How to deploy on sub-path?
 
-You can achieve this by independently deploying the debugging side. Follow these steps for reference:
+We have added support for allowing users to deploy the service for accessing by sub-path in 1.5.4 version. The installation process remains unchanged; the only adjustment required is in the nginx configuration:
 
-- Clone the [HuolalaTech/page-spy-web](https://github.com/HuolalaTech/page-spy-web) project.
-- Define the variable `VITE_API_BASE=<api_hostname>` in the `.env` file in the root directory.
-- Modify the `base` field in `/vite.config.mjs`.
-- Locally, you can verify it using `yarn start:client`. After successful verification, build and deploy the `dist` artifacts using `yarn build:client`.
+```nginx
+server {
+    # ...
 
-Finally, when instantiating the SDK on the client side, specify the debugging side's address by passing the clientOrigin parameter, for example:
+    location /<sub-path>/  {
+        # the <sub-path> is same as above
+        rewrite ^/<sub-path>/(.*)$ /$1 break;
+        proxy_pass            http://127.0.0.1:6752;
+        proxy_http_version    1.1;
+        proxy_set_header      Upgrade $http_upgrade;
+        proxy_set_header      Connection "upgrade";
+        proxy_set_header      Host $host;
+        proxy_set_header      X-Real-IP $remote_addr;
+        proxy_set_header      X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
 
-```ts
-window.$pageSpy = new PageSpy({
-  clientOrigin: 'https://example.com/xxx'
-})
+    # the <sub-path> is same as above
+    location /<sub-path> {
+        return 301 $scheme://$host$request_uri/;
+    }
+}
 ```
 
+After adjusting the configuration, simply restart Nginx to enable access via subpaths. And it's important to note that you need to pass `api` to tell SDK the sub-path, for example:
+
+```js
+window.$pageSpy = new Page({
+    api: '<host>/<sub-path>'
+})
+```
 
 ## How to modify API service configuration?
 
