@@ -303,3 +303,11 @@ When you deploy the service through the NPM package deployment method and execut
     ]
   }
   ```
+
+## Why is there some errors when starting `page-spy-api` globally installed with `pnpm` using `pm2`?
+
+Packages installed globally with `pnpm` are wrapped in a shell script by `pnpm`. In other words, when executing `pm2 start page-spy-api`, it actually finds a shell script. `pm2` is unable to interpret and execute this shell script, resulting in an error.
+
+<img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/aefc4bf5-d0ce-426c-888d-e38eec4fd9d9" width="60%">
+
+To resolve this issue, you can install the package using `yarn` or `npm`, there have a discussion: https://github.com/Unitech/pm2/issues/5416
