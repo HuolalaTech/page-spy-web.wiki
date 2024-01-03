@@ -311,3 +311,31 @@ Packages installed globally with `pnpm` are wrapped in a shell script by `pnpm`.
 <img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/aefc4bf5-d0ce-426c-888d-e38eec4fd9d9" width="60%">
 
 To resolve this issue, you can install the package using `yarn` or `npm`, there have a discussion: https://github.com/Unitech/pm2/issues/5416
+
+## How to upgrade the latest version after a new release?
+
+- If you deploy using `docker`:
+
+```bash
+# Update the image
+docker pull ghcr.io/huolalatech/page-spy-web:release
+
+# Stop the running PageSpy container
+docker stop pageSpy
+
+# Restart the container
+docker run -d --restart=always -p 6752:6752 --name="pageSpy" ghcr.io/huolalatech/page-spy-web:release
+```
+
+- If you deploy using NPM package:
+
+```bash
+# Update the package (yarn)
+yarn global upgrade @huolala-tech/page-spy-api@latest
+
+# Update the package (npm)
+npm install -g @huolala-tech/page-spy-api@latest
+
+# Restart using pm2
+pm2 restart page-spy-api
+```
