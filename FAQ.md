@@ -318,13 +318,13 @@ To resolve this issue, you can install the package using `yarn` or `npm`, there 
 
 ```bash
 # Update the image
-docker pull ghcr.io/huolalatech/page-spy-web:release
+docker pull ghcr.io/huolalatech/page-spy-web:latest
 
 # Stop the running PageSpy container
-docker stop pageSpy
+docker stop pageSpy && docker rm -f pageSpy
 
 # Restart the container
-docker run -d --restart=always -p 6752:6752 --name="pageSpy" ghcr.io/huolalatech/page-spy-web:release
+docker run -d --restart=always -p 6752:6752 --name="pageSpy" ghcr.io/huolalatech/page-spy-web:latest
 ```
 
 - If you deploy using NPM package:
