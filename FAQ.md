@@ -339,3 +339,12 @@ npm install -g @huolala-tech/page-spy-api@latest
 # Restart using pm2
 pm2 restart page-spy-api
 ```
+
+## Under what circumstances will a connection automatically be destroyed?
+
+> View configuration: https://github.com/HuolalaTech/page-spy-api/blob/master/room/local_room.go#L297-L323
+
+- If no SDK or debugging client enters the room after creation, it will be destroyed after 1 minute (in practical usage, this scenario does not exist);
+- If both the SDK and debugging client are disconnected, it will be destroyed after 1 minute;
+- If there is no data message interaction for 5 minutes, it will be destroyed;
+- If the connection lasts for more than 1 hour, it will be automatically destroyed;
