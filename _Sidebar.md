@@ -1,8 +1,8 @@
 - English
   - [FAQ](https://github.com/HuolalaTech/page-spy-web/wiki/FAQ)
   - [Contributing](https://github.com/HuolalaTech/page-spy-web/blob/main/CONTRIBUTING.md)
-  - [日志回放](https://github.com/HuolalaTech/page-spy-web/wiki/replay-log)
-  - [SDK 插件](https://github.com/HuolalaTech/page-spy/blob/main/docs/plugin.md)
+  - [Replay Log](https://github.com/HuolalaTech/page-spy-web/wiki/replay-log)
+  - [SDK Plugins](https://github.com/HuolalaTech/page-spy/blob/main/docs/plugin.md)
 - 中文
   - [常见问题解答](https://github.com/HuolalaTech/page-spy-web/wiki/%F0%9F%90%9E-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)
   - [如何贡献代码](https://github.com/HuolalaTech/page-spy-web/blob/main/CONTRIBUTING_ZH.md)
