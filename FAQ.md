@@ -211,6 +211,9 @@ Consider the two-step process of PageSpy's effectiveness:
 Before the second step of instantiation, the introduced `<script>` does not have any effect on the project. To debug a specific user, the key lies in the second step: where to instantiate PageSpy on the user's terminal. There are two possible solutions:
 
 - Dynamically respond to HTML: If user identification can be obtained when requesting HTML and HTML can be dynamically injected, it's possible to decide whether to inject the <script> and instantiation logic before returning HTML to the user;
+
+  <img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/bab60cca-5a76-4417-ae61-0b701a09f6a4" height="400" />
+
 - Let users enable it with a gesture (in planning): By default, inject the SDK but don't instantiate it. Allow users to trigger special gestures to enable debugging;
 
 Friendly reminder: In addition to technical implementation, attention should be paid to legal and security risks.
