@@ -5,7 +5,7 @@ PageSpy has prepared introductory videos for everyone. The videos cover the back
 ## What about the compatibility?
 
 - The compatibility target for the SDK  is [`["chrome > 75","safari > 12", "> 0.1%", "not dead","not op_mini all"]`](https://github.com/HuolalaTech/page-spy/blob/main/package.json#L107-L113);
-- The Debugger is intended for developers and remains open when utilizing browser's new feature APIs in the source code. Therefore, we recommend using the latest version of the browser. Even so, our target is set to [`'chrome100'`](https://github.com/HuolalaTech/page-spy-web/blob/main/vite.config.mjs#L14).
+- The Debugger is intended for developers and remains open when utilizing browser's new feature APIs in the source code. Therefore, we recommend using the latest version of the browser. Our target is set to [`["last 2 chrome version", "last 2 firefox version", "last 2 safari version"]`](https://github.com/HuolalaTech/page-spy-web/blob/main/package.json#L91-L93).
 
 ## How to hide the logo rendered by SDK in client?
 
