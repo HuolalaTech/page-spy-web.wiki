@@ -1,5 +1,6 @@
 [release-1.7.3]: https://github.com/HuolalaTech/page-spy-web/releases/tag/v1.7.3
 [plugin-data-harbor]: https://github.com/HuolalaTech/page-spy/tree/main/packages/page-spy-plugin-data-harbor
+[plugin-rrweb]: https://github.com/HuolalaTech/page-spy/tree/main/packages/page-spy-plugin-rrweb
 [sdk-plugin-readme]: https://github.com/HuolalaTech/page-spy/blob/main/docs/plugin.md
 [public-data-event]: https://github.com/HuolalaTech/page-spy/blob/main/docs/plugin.md#behavioral-conventions
 
@@ -65,6 +66,9 @@ Go to the room list page of the debugging end, click on "Replay Log", select the
 
 <img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/f51a3051-9221-46d9-a22e-fcfde292a71e" height="300" />
 
+## Used in conjunction with other plugins
 
+The `DataHarborPlugin` itself only collects data and provides data processing functions. The official also provides plugins for different scenarios:
 
+- [RRWebPlugin][plugin-rrweb]: Use `rrweb` to record DOM updates. In the "Replay log" panel on the debugging end, users can see the operation trajectory of the page on the left side.
 
