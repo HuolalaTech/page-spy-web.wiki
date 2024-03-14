@@ -18,8 +18,10 @@ window $pageSpy = new PageSpy({
 
 ## What parameters can be passed during the instantiation of PageSpy, and what are their respective purposes?
 
+> [!TIP]
+> PageSpy instantiation can include the following optional parameters, each serving a specific purpose with its default values explained.
+
 ```ts
-// PageSpy instantiation can include the following optional parameters, each serving a specific purpose with its default values explained:
 window.$pageSpy = new PageSpy({
     // The SDK automatically analyzes the path from which it is imported
     // to determine the server address (api) and client's origin (clientOrigin).
