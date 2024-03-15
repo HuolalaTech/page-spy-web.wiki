@@ -47,7 +47,7 @@ More detail see [HuolalaTech/page-spy-plugin-data-harbor](https://github.com/Huo
     <!-- 2. Load the plugin -->
     <script src="https://<your-host>/plugin/data-harbor/index.min.js"></script>
     <script>
-      // 3. Register the plugin
+      // 3. Register the plugin, the config info see: https://github.com/HuolalaTech/page-spy/blob/main/packages/page-spy-plugin-data-harbor
       PageSpy.registerPlugin(new DataHarborPlugin(config));
       // 4. Instantiate PageSpy
       window.$pageSpy = new PageSpy();
