@@ -25,12 +25,12 @@ window $pageSpy = new PageSpy({
 window.$pageSpy = new PageSpy({
     // The SDK automatically analyzes the path from which it is imported
     // to determine the server address (api) and client's origin (clientOrigin).
-    // If you import from https://example.com/page-spy/index.min.js, the SDK will internally set:
+    // If you load SDK by <script src="https://example.com/page-spy/index.min.js">, the SDK will internally set:
     //   - api: "example.com"
     //   - clientOrigin: "https://example.com"
     // Manually specify if your service is deployed elsewhere.
     api: "",
-    clientOrigin: "",
+    clientOrigin: "", // only for browser sdk
     
     // Project serves as an aggregation of information and can be searched in the debug client's room list.
     project: "default",
@@ -41,7 +41,7 @@ window.$pageSpy = new PageSpy({
     
     // Indicates whether the SDK, upon initialization, automatically renders the "circular white logo on a white background" control
     // in the bottom left corner of the client. If set to false, you can manually render it using window.$pageSpy.render().
-    autoRender: true,
+    autoRender: true, // only for browser sdk
     
     // Manually specify the scheme of the PageSpy service.
     // Useful when the SDK cannot correctly analyze the scheme; for example, when using PageSpy's browser extension,
@@ -51,7 +51,20 @@ window.$pageSpy = new PageSpy({
     //   - Pass a boolean value:
     //     - true: SDK will access PageSpy service through ["https://", "wss://"]
     //     - false: SDK will access PageSpy service through ["http://", "ws://"]
-    enableSSL: null
+    enableSSL: null,
+
+
+    // After adding support for offline replay in PageSpy@1.7.4, the client-integrated SDK can work without
+    // establishing a connection with the debugger.
+    // Default value is false, when users set it to other values will enters "offline mode", where PageSpy
+    // will not create rooms or establish WebSocket connections.
+    offline: boolean, // only for browser sdk
+
+    // Customize the logo source
+    logo: '', // only for browser sdk
+
+    // Customize the logo style
+    logoStyle: {}, // only for browser sdk
 })
 
 ```
