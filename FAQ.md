@@ -366,3 +366,11 @@ pm2 restart page-spy-api
 - If both the SDK and debugging client are disconnected, it will be destroyed after 1 minute;
 - If there is no data message interaction for 5 minutes, it will be destroyed;
 - If the connection lasts for more than 1 hour, it will be automatically destroyed;
+
+## Why in alipay miniprogram, I cannot access the global variables like 'my', 'getCurrentPages' when executing remote code?
+
+Due to historical reasons, the alipay miniprogram has forbidden the access to global variables. You can change this setting in 2 ways:
+支付宝小程序由于历史原因，对全局对象的访问做了限制。可以通过小程序配置文件或支付宝小程序 IDE 进行设置：
+
+- IDE: Detail -> Compile Options -> GlobalObject (global/globalThis) Access Strategy: Accessible (Recommended)
+- Config file: https://opendocs.alipay.com/mini/03dbc3?pathHash=e876dc50#globalObjectMode
