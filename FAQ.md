@@ -370,7 +370,6 @@ pm2 restart page-spy-api
 ## Why in alipay miniprogram, I cannot access the global variables like 'my', 'getCurrentPages' when executing remote code?
 
 Due to historical reasons, the alipay miniprogram has forbidden the access to global variables. You can change this setting in 2 ways:
-支付宝小程序由于历史原因，对全局对象的访问做了限制。可以通过小程序配置文件或支付宝小程序 IDE 进行设置：
 
 - IDE: Detail -> Compile Options -> GlobalObject (global/globalThis) Access Strategy: Accessible (Recommended)
 - Config file: https://opendocs.alipay.com/mini/03dbc3?pathHash=e876dc50#globalObjectMode
