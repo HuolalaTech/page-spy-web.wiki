@@ -294,11 +294,19 @@ window.$pageSpy = new Page({
 
 When you deploy the service through the NPM package deployment method and execute `page-spy-api` in the terminal, a configuration file named `config.json` will be generated in the runtime directory. This file allows you to configure the service port and support multiple-instance deployment.
 
-- Modify the port:
+- Modify the config.json:
 
   ```json
   {
-    "port": "6752"
+    "port": "6752",
+    "maxLogFileSizeOfMB": "10240",
+    "maxLogLifeTimeOfHour": "720",
+    "corsConfig": {
+        "allowOrigins": string[],
+        "allowHeaders": string[],
+        "allowMethods": string[],
+        "exposeHeaders": string[]
+    }
   }
   ```
 
@@ -373,3 +381,7 @@ Due to historical reasons, the alipay miniprogram has forbidden the access to gl
 
 - IDE: Detail -> Compile Options -> GlobalObject (global/globalThis) Access Strategy: Accessible (Recommended)
 - Config file: https://opendocs.alipay.com/mini/03dbc3?pathHash=e876dc50#globalObjectMode
+
+## Why are uploaded file logs missing?
+- Uploaded file logs are by default kept for a maximum of the latest 10GB and for 30 days, which can be customized by modifying the configuration.
+- Uploaded logs are stored in the 'log' directory within the running directory. When Docker is running, if the Docker is destroyed, the logs will also be lost. To persist logs, directory mapping -v ./log:/app/log can be used.
