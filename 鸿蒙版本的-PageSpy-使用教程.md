@@ -1,3 +1,7 @@
+## 工作原理
+
+<img src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/370d7aa4-4a26-42b8-8fd3-d55f022e4ff9" height="400" />
+
 ## 部署
 
 ```bash
@@ -7,10 +11,12 @@ docker pull ghcr.io/huolalatech/page-spy-web:feat-page-spy-harmony
 docker run -dp 6752:6752 --name="pageSpy" --restart=always ghcr.io/huolalatech/page-spy-web:feat-page-spy-harmony
 ```
 
-以上操作会在 6752 端口上启动 PageSpy 的服务，如果你是在本地运行上面的命令，可以在浏览器中打开 http://localhost:6752 查看。此时 PageSpy 的调试端和服务端就准备完毕：
+以上操作会在 6752 端口上启动 PageSpy 的服务，如果你是在本地运行上面的命令，可以在浏览器中打开 http://localhost:6752 查看。
 
-- 调试端：Web 界面，用于查看客户端运行信息；
-- 服务端：用于连接调试端和客户端，转发两者之间交互的消息；
+此时 PageSpy 的调试端和服务端就准备完毕：
+
+- 调试端：开发者用来查看客户端运行信息；
+- 服务端：连接调试端和客户端，转发两者之间交互的消息；
 
 接下来需要在鸿蒙项目中引入 SDK [`@huolala/page-spy-harmony`](https://ohpm.openharmony.cn/#/cn/detail/@huolala%2Fpage-spy-harmony)。
 
