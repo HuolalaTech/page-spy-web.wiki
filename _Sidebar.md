@@ -8,4 +8,4 @@
   - [如何贡献代码](https://github.com/HuolalaTech/page-spy-web/blob/main/CONTRIBUTING_ZH.md)
   - [离线日志回放](https://github.com/HuolalaTech/page-spy-web/wiki/%E6%97%A5%E5%BF%97%E5%9B%9E%E6%94%BE)
   - [SDK 插件](https://github.com/HuolalaTech/page-spy/blob/main/docs/plugin_zh.md)
-  - [在鸿蒙上使用教程](https://github.com/HuolalaTech/page-spy-web/wiki/%E9%83%A8%E7%BD%B2%E9%B8%BF%E8%92%99%E7%89%88%E6%9C%AC%E7%9A%84-PageSpy)
+  - [在鸿蒙上使用教程](https://github.com/HuolalaTech/page-spy-web/wiki/%E9%B8%BF%E8%92%99%E7%89%88%E6%9C%AC%E7%9A%84-PageSpy-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B)
