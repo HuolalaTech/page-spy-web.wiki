@@ -34,7 +34,7 @@ yarn add @huolala-tech/page-spy-react-native@dev
 2. 初始化 SDK：
 
 ```ts
-import PageSpy from '@huolala/page-spy-harmony';
+import PageSpy from '@huolala/page-spy-react-native';
 
 new PageSpy({
   // PageSpy 服务的 host
