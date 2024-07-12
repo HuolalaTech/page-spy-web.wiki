@@ -1,3 +1,9 @@
+## ⚠️ Document has been migrated
+
+> [!CAUTION]
+> 
+> All docs are migrated to the official site https://pagespy.org from 2024.7.10.
+
 ## How can I quickly understand what PageSpy is and how to use it?
 
 PageSpy has prepared introductory videos for everyone. The videos cover the background of using PageSpy, how to use it, various deployment scenarios, and more. Please visit [<img width="32" alt="Youtube" src="https://github.com/HuolalaTech/page-spy-web/assets/23474513/3837486b-7441-4b87-8346-d6efddde167c" /> Youtube](https://www.youtube.com/channel/UCL5lN_R3iDy-JD-DKiLz6tw) to watch and learn.
